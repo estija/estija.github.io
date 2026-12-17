@@ -2,6 +2,7 @@
 layout: home
 permalink: /
 title: "About"
+show_talks: false
 role_lines:
   - "Postdoctoral Scholar"
   - "HDSI, UCSD"

@@ -15,10 +15,10 @@ layout: default
 
   .va-home{
     --va-bg:#ffffff;
-    --va-ink:#1c1c1c;
-    --va-sub:#5a5a5a;
-    --va-link:#86005A;
-    --va-link-visited:#86005A;
+    --va-ink:#101010;
+    --va-sub:#292929;
+    --va-link:#78004f;
+    --va-link-visited:#78004f;
     --va-rule:#e2e2e2;
     background:var(--va-bg);
     color:var(--va-ink);
@@ -27,7 +27,7 @@ layout: default
     line-height:1.55;
     -webkit-font-smoothing:antialiased;
   }
-  html{scroll-padding-top:70px}
+  html{scroll-padding-top:0}
   @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
   .va-home a{color:var(--va-link) !important;text-decoration:none;border-bottom:none !important}
   .va-home a:hover,
@@ -79,37 +79,27 @@ layout: default
 
   .va-bio p{margin:0 0 14px;font-size:15.5px}
 
-  .va-main h2{
-    font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
-    color:var(--va-ink);margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--va-rule);
-  }
-
+  .va-home :is(h1,h2,h3,button){font-family:inherit}
+  .va-main h2{font-size:13px;font-weight:700;margin:0}
+  #activities h2{padding-bottom:8px;border-bottom:1px solid var(--va-rule)}
+  .va-main h3{font-size:13px;color:var(--va-sub);margin:18px 0 7px}
+  #activities h3{margin:13px 0 3px}
   .va-activity-list{margin:0 0 6px;padding:0 0 0 20px;font-size:15px}
-  .va-activity-list li{padding:3px 0}
+  .va-activity-list li{padding:2px 0}
 
-  .va-year-group{margin-bottom:0}
-  .va-year-head{
-    font-size:13px;font-weight:700;color:var(--va-sub);
-    margin:10px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--va-rule);
-    font-variant-numeric:tabular-nums;
-  }
-  .va-year-group:first-child .va-year-head{margin-top:0}
-  .va-year-head.va-no-line{border-bottom:none;padding-bottom:0}
-
+  .va-pub-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--va-rule);padding-bottom:6px}
+  .va-pub-head button{font-size:13px;border:0;background:none;color:var(--va-sub);cursor:pointer;padding:5px 2px;margin:0 0 0 12px;border-bottom:1px solid transparent}
+  .va-pub-head button[aria-pressed=true]{color:var(--va-link);border-color:currentColor;font-weight:bold}
+  #publications:not(.all) .extra{display:none}
   .va-pub-list{list-style:none;margin:0;padding:0}
-  .va-pub{display:flex;gap:16px;padding:4px 0}
-  .va-pub-thumb{
-    width:88px;height:66px;flex:none;background:#f0f1f3;border:1px solid var(--va-rule);
-    border-radius:2px;overflow:hidden;
-  }
-  .va-pub-thumb img{width:100%;height:100%;object-fit:cover}
-  .va-pub-body p{margin:0}
-  .va-pub-body .va-title{font-size:15.5px;font-weight:600;margin:0 0 3px;line-height:1.4}
-  .va-pub-body .va-authors{font-size:13.5px;color:var(--va-sub);margin:0 0 2px;line-height:1.4}
-  .va-pub-body .va-venue{font-size:13px;color:#3d3d3d;font-style:normal}
-  .va-pub-body .va-plinks{font-size:13px;margin-top:3px}
-  .va-pub-body .va-plinks a{margin-right:10px}
-  .va-pub-body .va-title.va-notlink{color:var(--va-link)}
+  .va-pub{padding:6px 0}
+  .va-pub p{margin:0;color:#202020}
+  .va-pub .va-title{font-size:15.5px;font-weight:400;color:var(--va-link);margin-bottom:3px;line-height:1.4}
+  .va-authors{font-size:13.5px;margin-bottom:2px!important;line-height:1.4}
+  .va-authors sup{line-height:0}
+  .va-venue{font-size:13px}
+  .va-home .va-venue a,.va-home .va-venue a:visited{color:inherit!important}
+  .va-main .note{margin:12px 0 0;font-size:13px;color:var(--va-sub)}
 
   .va-footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--va-rule);font-size:13px;color:var(--va-sub)}
 
@@ -126,6 +116,12 @@ layout: default
     .va-sidebar h1{font-size:19px}
     .va-icon-links{flex-direction:row;flex-wrap:wrap;gap:14px}
     .va-main{max-width:100%}
+  }
+  @media(max-width:480px){
+    .va-sidebar-photo{width:80px;height:80px}
+    .va-layout{padding:0 16px;gap:12px}
+    .va-icon-links{gap:8px}
+    .va-icon-links .va-email-inline{overflow-wrap:anywhere}
   }
 </style>
 
@@ -164,48 +160,50 @@ layout: default
 
       <section id="activities">
         <h2>Activities</h2>
+        <h3>Workshop co-organizer</h3>
         <ul class="va-activity-list">
           {% for item in site.data.activities %}
           <li>{{ item }}</li>
           {% endfor %}
         </ul>
+        {% if page.show_talks %}
+        <h3>Selected talks</h3>
+        <ul class="va-activity-list">
+          <li><a href="https://meetings.siam.org/sess/dsp_programsess.cfm?SESSIONCODE=89621">Invited talk</a> at SIAM MDS 2026</li>
+          <li><a href="https://cpal.cc/2026/rising_stars_awardees/">Rising Stars</a> talk at CPAL 2026</li>
+        </ul>
+        {% endif %}
       </section>
 
       <section id="publications">
-        <h2>Publications</h2>
-        {% assign year_order = "Preprints,2027,2026,2025,2024" | split: "," %}
-        {% for y in year_order %}
-          {% assign pubs = site.publications | where: "year", y | sort: "date" | reverse %}
-          {% if pubs.size > 0 %}
-          <div class="va-year-group">
-            <p class="va-year-head{% if y == "Preprints" %} va-no-line{% endif %}">{{ y }}</p>
+        <div class="va-pub-head">
+          <h2>Publications</h2>
+          <div role="group" aria-label="Show publications">
+            <button type="button" aria-pressed="true">Selected</button>
+            <button type="button" aria-pressed="false" data-all>All</button>
+          </div>
+        </div>
+        {% assign topics = "Optimization & Generalization,Transformer Capabilities,Other" | split: "," %}
+        {% assign recent = site.publications | sort: "homepage_order" %}
+        {% assign papers = recent | concat: site.data.earlier_papers %}
+        {% for topic in topics %}
+          {% assign pubs = papers | where: "topic", topic %}
+          <div{% if topic == "Other" %} class="extra"{% endif %}>
+            <h3>{{ topic | escape }}</h3>
             <ul class="va-pub-list">
               {% for pub in pubs %}
-              <li class="va-pub">
-                {% if pub.thumbnail %}
-                <div class="va-pub-thumb"><img src="{{ pub.thumbnail | prepend: '/images/' | prepend: base_path }}" alt=""></div>
-                {% endif %}
-                <div class="va-pub-body">
-                  {% if y == "Preprints" or pub.nolink %}
-                  <p class="va-title va-notlink">{{ pub.title }}</p>
-                  {% else %}
-                  <p class="va-title"><a href="{{ pub.permalink }}">{{ pub.title }}</a></p>
-                  {% endif %}
-                  <p class="va-authors">{{ pub.authors | replace: "Bhavya Vasudeva", "<strong>Bhavya Vasudeva</strong>" }}</p>
-                  {% if pub.venue %}<p class="va-venue">{{ pub.venue }}</p>{% endif %}
-                  {% if pub.paperurl or pub.posterurl %}
-                  <p class="va-plinks">
-                    {% if pub.paperurl %}<a href="{{ pub.paperurl }}">arxiv</a>{% endif %}
-                    {% if pub.posterurl %}<a href="{{ pub.posterurl }}">poster</a>{% endif %}
-                  </p>
-                  {% endif %}
-                </div>
+              <li class="va-pub{% unless pub.selected %} extra{% endunless %}">
+                <p class="va-title">{% if pub.paperurl %}<a href="{{ pub.paperurl }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</p>
+                <p class="va-authors">{{ pub.authors | replace: "Bhavya Vasudeva", "<strong>Bhavya Vasudeva</strong>" }}</p>
+                {% assign review = pub.openreview | default: pub.permalink | split: "&" | first %}
+                {% assign venue = pub.venue | split: ";" | first %}
+                <p class="va-venue">{% if review contains "openreview.net" %}<a href="{{ review }}">{{ venue }}</a>{{ pub.venue | remove_first: venue }}{% else %}{{ pub.venue }}{% endif %}</p>
               </li>
               {% endfor %}
             </ul>
           </div>
-          {% endif %}
         {% endfor %}
+        <p class="note">* Equal contribution</p>
       </section>
 
       <footer class="va-footer">
@@ -217,6 +215,16 @@ layout: default
 
 <script>
 (function(){
+  var publications = document.getElementById('publications');
+  var filters = publications.querySelectorAll('button');
+  filters.forEach(function(button){
+    button.addEventListener('click', function(){
+      publications.classList.toggle('all', button.hasAttribute('data-all'));
+      filters.forEach(function(item){ item.setAttribute('aria-pressed', item === button); });
+      setActive();
+    });
+  });
+
   var links = Array.prototype.slice.call(document.querySelectorAll('.va-tabnav a'));
   var sections = links.map(function(l){ return document.getElementById(l.dataset.target); });
 

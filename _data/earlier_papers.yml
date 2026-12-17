@@ -1,0 +1,25 @@
+- topic: Optimization & Generalization
+  title: Fast Test Error Rates for Gradient Methods on Separable Data
+  venue: ICASSP 2024
+  authors: Puneesh Deora<sup>*</sup>, Bhavya Vasudeva<sup>*</sup>, Vatsal Sharan, Christos Thrampoulidis
+  paperurl: https://ieeexplore.ieee.org/document/10447312
+- topic: Other
+  title: 'Compressed Sensing MRI Reconstruction with Co-VeGAN: Complex-Valued Generative Adversarial Network'
+  venue: WACV 2022
+  authors: Bhavya Vasudeva<sup>*</sup>, Puneesh Deora<sup>*</sup>, S. Bhattacharya, P. M. Pradhan
+  paperurl: https://arxiv.org/abs/2002.10523
+- topic: Other
+  title: 'LoOp: Looking for Optimal Hard Negative Embeddings for Deep Metric Learning'
+  venue: ICCV 2021
+  authors: Bhavya Vasudeva<sup>*</sup>, Puneesh Deora<sup>*</sup>, S. Bhattacharya, U. Pal, S. Chanda
+  paperurl: https://arxiv.org/abs/2108.09335
+- topic: Other
+  title: 'Multi-Phase Locking Value: A Generalized Method for Determining Instantaneous Multi-frequency Phase Coupling'
+  venue: Biomedical Signal Processing and Control
+  authors: Bhavya Vasudeva, R. Tian, D. H. Wu, S. A. James, H. H. Refai, L. Ding, F. He, Y. Yang
+  paperurl: https://arxiv.org/abs/2102.10471
+- topic: Other
+  title: Structure Preserving Compressive Sensing MRI Reconstruction using GANs
+  venue: CVPR Workshops 2020
+  authors: Puneesh Deora<sup>*</sup>, Bhavya Vasudeva<sup>*</sup>, S. Bhattacharya, P. M. Pradhan
+  paperurl: https://arxiv.org/abs/1910.06067
