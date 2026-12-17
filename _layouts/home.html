@@ -84,9 +84,12 @@ layout: default
     color:var(--va-ink);margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--va-rule);
   }
 
-  .va-news{list-style:none;margin:0;padding:0;font-size:15px}
-  .va-news li{display:grid;grid-template-columns:88px 1fr;gap:14px;padding:6px 0}
-  .va-news .va-date{color:var(--va-sub);font-size:13.5px;white-space:nowrap;padding-top:1px}
+  .va-sub-head{
+    font-size:13px;font-weight:700;color:var(--va-sub);
+    margin:10px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--va-rule);
+  }
+  .va-activity-list{margin:0 0 6px;padding:0 0 0 20px;font-size:15px}
+  .va-activity-list li{padding:3px 0}
 
   .va-year-group{margin-bottom:0}
   .va-year-head{
@@ -153,7 +156,7 @@ layout: default
     <main class="va-main">
       <nav class="va-tabnav" id="va-tabnav">
         <a href="#about" class="active" data-target="about">About</a>
-        <a href="#news" data-target="news">News</a>
+        <a href="#activities" data-target="activities">Activities</a>
         <a href="#publications" data-target="publications">Publications</a>
       </nav>
 
@@ -163,18 +166,21 @@ layout: default
         </div>
       </section>
 
-      <section id="news">
-        <h2>News</h2>
-        <ul class="va-news">
-          {% for item in site.data.news %}
-          <li><span class="va-date">{{ item.date }}</span><span>{{ item.text }}</span></li>
+      <section id="activities">
+        <h2>Activities</h2>
+        {% for group in site.data.activities %}
+        <p class="va-sub-head">{{ group.heading }}</p>
+        <ul class="va-activity-list">
+          {% for item in group.items %}
+          <li>{{ item }}</li>
           {% endfor %}
         </ul>
+        {% endfor %}
       </section>
 
       <section id="publications">
         <h2>Publications</h2>
-        {% assign year_order = "Preprints,2026,2025,2024" | split: "," %}
+        {% assign year_order = "Preprints,2027,2026,2025,2024" | split: "," %}
         {% for y in year_order %}
           {% assign pubs = site.publications | where: "year", y | sort: "date" | reverse %}
           {% if pubs.size > 0 %}
