@@ -74,7 +74,7 @@ layout: default
   .va-tabnav a:hover{color:var(--va-ink) !important;text-decoration:none !important}
   .va-tabnav a.active{color:var(--va-ink) !important;border-bottom:2px solid var(--va-link) !important}
 
-  .va-main section{scroll-margin-top:66px;padding-top:18px}
+  .va-main section{scroll-margin-top:66px;padding-top:30px}
   .va-main section:first-of-type{padding-top:22px}
 
   .va-bio p{margin:0 0 14px;font-size:15.5px}
@@ -84,10 +84,6 @@ layout: default
     color:var(--va-ink);margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--va-rule);
   }
 
-  .va-sub-head{
-    font-size:13px;font-weight:700;color:var(--va-sub);
-    margin:10px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--va-rule);
-  }
   .va-activity-list{margin:0 0 6px;padding:0 0 0 20px;font-size:15px}
   .va-activity-list li{padding:3px 0}
 
@@ -168,14 +164,11 @@ layout: default
 
       <section id="activities">
         <h2>Activities</h2>
-        {% for group in site.data.activities %}
-        <p class="va-sub-head">{{ group.heading }}</p>
         <ul class="va-activity-list">
-          {% for item in group.items %}
+          {% for item in site.data.activities %}
           <li>{{ item }}</li>
           {% endfor %}
         </ul>
-        {% endfor %}
       </section>
 
       <section id="publications">
