@@ -134,7 +134,7 @@ layout: default
 
     <aside class="va-sidebar">
       <div class="va-sidebar-photo">
-        <img src="{{ author.avatar | prepend: '/images/' | prepend: base_path }}" alt="Portrait of {{ author.name }}">
+        <img src="{{ author.avatar | prepend: '/images/' | prepend: base_path }}?v={{ site.time | date: '%s' }}" alt="Portrait of {{ author.name }}">
       </div>
       <div>
         <h1>{{ author.name }}</h1>
