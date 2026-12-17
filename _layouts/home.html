@@ -11,7 +11,8 @@ layout: default
 <style>
   .masthead{display:none}
   .page__footer{display:none}
-  body{padding-top:0 !important;padding-bottom:0 !important}
+  /* The theme reserves space for its hidden footer on load and resize. */
+  body{padding-top:0 !important;padding-bottom:0 !important;margin-bottom:0 !important}
 
   .va-home{
     --va-bg:#ffffff;
@@ -38,7 +39,7 @@ layout: default
   .va-home svg{display:block}
 
   .va-layout{
-    max-width:960px;margin:0 auto;padding:0 24px 28px;
+    max-width:960px;margin:0 auto;padding:0 24px 16px;
     display:flex;gap:44px;align-items:flex-start;
   }
 
@@ -80,10 +81,10 @@ layout: default
   .va-bio p{margin:0 0 14px;font-size:15.5px}
 
   .va-home :is(h1,h2,h3,button){font-family:inherit}
-  .va-main h2{font-size:13px;font-weight:700;margin:0}
+  .va-main h2{font-size:14px;font-weight:700;margin:0}
   #activities h2{padding-bottom:8px;border-bottom:1px solid var(--va-rule)}
-  .va-main h3{font-size:13px;color:var(--va-sub);margin:18px 0 7px}
-  #activities h3{margin:13px 0 3px}
+  .va-main h3{font-size:13px;font-weight:500;color:var(--va-sub);margin:18px 0 7px}
+  #activities h3{margin:13px 0 10px}
   .va-activity-list{margin:0 0 6px;padding:0 0 0 20px;font-size:15px}
   .va-activity-list li{padding:2px 0}
 
@@ -105,8 +106,11 @@ layout: default
 
   .va-home ::-moz-selection{background:#f1d1e6;color:inherit !important}
   .va-home ::selection{background:#f1d1e6;color:inherit !important}
-  .va-home a:focus,
-  .va-home a:focus-visible{outline:2px solid var(--va-link) !important;outline-offset:2px}
+  .va-home a:is(:hover,:active,:focus){outline:none;box-shadow:none}
+  .va-home a:focus-visible{
+    text-decoration:underline 2px !important;
+    text-underline-offset:4px;
+  }
 
   @media (max-width:760px){
     .va-layout{flex-direction:column}
@@ -119,7 +123,7 @@ layout: default
   }
   @media(max-width:480px){
     .va-sidebar-photo{width:80px;height:80px}
-    .va-layout{padding:0 16px;gap:12px}
+    .va-layout{padding:0 16px 16px;gap:12px}
     .va-icon-links{gap:8px}
     .va-icon-links .va-email-inline{overflow-wrap:anywhere}
   }
