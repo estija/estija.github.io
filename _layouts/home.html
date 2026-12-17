@@ -184,7 +184,7 @@ layout: default
           </div>
         </div>
         {% assign topics = "Optimization & Generalization,Transformer Capabilities,Other" | split: "," %}
-        {% assign recent = site.publications | sort: "date" | reverse %}
+        {% assign recent = site.publications | sort: "homepage_order" %}
         {% assign papers = recent | concat: site.data.earlier_papers %}
         {% for topic in topics %}
           {% assign pubs = papers | where: "topic", topic %}
